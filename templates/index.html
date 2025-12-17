@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Django Music Player</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>🎧 Playlist</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Song name" required>
+            <input type="file" name="file" accept=".mp3" required>
+            <button>Add Song</button>
+        </form>
+
+        <ul>
+            {% for s in songs %}
+            <li onclick="play('{{ s.file.url }}')">{{ s.title }}</li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <main class="player">
+        <h1>🎶 Django Music Player</h1>
+        <audio id="audio" controls></audio>
+    </main>
+
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+
+function play(url) {
+    audio.src = url;
+    audio.play();
+}
+</script>
+
+</body>
+</html>

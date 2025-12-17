@@ -1,0 +1,68 @@
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #1e1e2f, #121212);
+    color: white;
+    font-family: Arial;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 300px;
+    background: #22223b;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.sidebar input, .sidebar button {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px;
+}
+
+.sidebar button {
+    background: #5a5aff;
+    border: none;
+    color: white;
+    border-radius: 6px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    background: #3a3a5f;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar li:hover {
+    background: #5a5aff;
+}
+
+.player {
+    flex: 1;
+    text-align: center;
+    padding: 40px;
+}
+
+audio {
+    width: 80%;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .app {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+}
